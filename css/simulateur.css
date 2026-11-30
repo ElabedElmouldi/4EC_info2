@@ -1,0 +1,754 @@
+/* simulateur.css — Styles pour le simulateur pandas et l'atelier Thonny IDE */
+
+/* Onglets principaux */
+.onglets-sim {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--bd);
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+.onglet-btn {
+  background: transparent;
+  border: 1.5px solid var(--bd);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.onglet-btn:hover {
+  background: var(--soft);
+  border-color: var(--main);
+}
+.onglet-btn.actif {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 3px 0 var(--gold);
+}
+.onglet-badge {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.onglet-btn.actif .onglet-badge {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+/* Grille du simulateur */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panneau-sim {
+  background: #ffffff;
+  border: 1.5px solid var(--bd);
+  border-radius: var(--r);
+  padding: 20px;
+  box-shadow: var(--sh);
+}
+.panneau-sim h2, .panneau-sim h3 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--bd);
+  padding-bottom: 10px;
+}
+
+.champ-groupe {
+  margin-bottom: 16px;
+}
+.champ-groupe label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.champ-select, .champ-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--bd);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: var(--dark);
+  transition: border-color 0.2s ease;
+}
+.champ-select:focus, .champ-input:focus {
+  outline: none;
+  border-color: var(--main);
+  box-shadow: 0 0 0 3px rgba(20, 61, 134, 0.12);
+}
+.dataset-info-badge {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--mut);
+  line-height: 1.4;
+  background: var(--soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.actions-sim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.btn-action {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  justify-content: center;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+.btn-action.sec {
+  background: #ffffff !important;
+  color: var(--navy) !important;
+  border: 1.5px solid var(--bd) !important;
+  box-shadow: none;
+}
+.btn-action.sec:hover {
+  background: var(--soft) !important;
+  border-color: var(--navy) !important;
+}
+.btn-thonny-bridge {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #143d86, #0b2559);
+  color: #ffffff !important;
+  border: 1.5px solid #0b2559;
+  box-shadow: 0 4px 12px rgba(11, 37, 89, 0.25);
+}
+.btn-thonny-bridge:hover {
+  background: #0b2559;
+}
+
+/* Code généré */
+.code-barre-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.code-barre-haut span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mut);
+}
+.btn-copier {
+  background: transparent;
+  border: 1px solid var(--bd);
+  color: var(--navy);
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-copier:hover {
+  background: var(--soft);
+}
+pre.code-python {
+  margin-top: 0;
+  background: #0b192e;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+}
+
+/* Résultat et tableau */
+.resultat-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--mut);
+  margin: 10px 0;
+}
+.badge-shape {
+  background: #e6f4ea;
+  color: #1e7a34;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+td.nan {
+  color: #b3261e;
+  font-style: italic;
+  font-weight: 700;
+  background: #fdeceb !important;
+}
+td.val-true {
+  color: #1e7a34;
+  font-weight: 700;
+}
+td.val-false {
+  color: #b3261e;
+  font-weight: 700;
+}
+td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+th.idx, td.idx {
+  background: #eef2f8 !important;
+  color: var(--mut);
+  font-weight: 700;
+  text-align: center;
+  width: 48px;
+}
+
+/* Canevas Matplotlib */
+.canevas-conteneur {
+  background: #ffffff;
+  border: 1.5px solid var(--bd);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+  text-align: center;
+}
+.canevas-titre {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+#sim-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fafbfd;
+}
+
+/* Historique des opérations */
+.historique-box {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.historique-box ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.historique-box li {
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  color: var(--navy);
+}
+
+/* ========================================================
+   ATELIER INTERACTIF THONNY IDE
+   ======================================================== */
+.thonny-studio {
+  background: #f1f4f9;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(11, 37, 89, 0.12);
+}
+
+/* Contrôles du scénario Thonny */
+.thonny-scenario-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  margin-bottom: 20px;
+}
+.thonny-scenario-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.thonny-scenario-select select {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1.5px solid var(--bd);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+/* Étapes Thonny */
+.thonny-etapes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media (max-width: 800px) {
+  .thonny-etapes {
+    grid-template-columns: 1fr;
+  }
+}
+.etape-pill {
+  background: #ffffff;
+  border: 1.5px solid var(--bd);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.etape-pill:hover {
+  border-color: var(--main);
+}
+.etape-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(11, 37, 89, 0.2);
+}
+.etape-pill.done {
+  background: #e6f4ea;
+  border-color: #34d399;
+  color: #065f46;
+}
+.etape-num {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: block;
+  opacity: 0.85;
+}
+.etape-titre {
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Cadre Thonny UI Mockup */
+.thonny-window {
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Barre de titre Thonny */
+.thonny-titlebar {
+  background: #e2e8f0;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #334155;
+}
+.thonny-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.thonny-logo-icon {
+  width: 16px;
+  height: 16px;
+  background: #2563eb;
+  border-radius: 3px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+}
+.thonny-window-controls {
+  display: flex;
+  gap: 8px;
+}
+.thonny-win-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  display: inline-block;
+}
+.thonny-win-btn.close { background: #ef4444; }
+.thonny-win-btn.min { background: #f59e0b; }
+.thonny-win-btn.max { background: #10b981; }
+
+/* Menu Thonny */
+.thonny-menubar {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  display: flex;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: #475569;
+}
+.thonny-menubar span {
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.thonny-menubar span:hover {
+  background: #e2e8f0;
+  border-radius: 3px;
+}
+
+/* Barre d'outils Thonny */
+.thonny-toolbar {
+  background: #f1f5f9;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding: 6px 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.thonny-tool-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  color: #1e293b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.thonny-tool-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+.thonny-tool-btn.highlight {
+  background: #fef08a !important;
+  border-color: #eab308 !important;
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.4);
+  transform: scale(1.05);
+}
+.thonny-tool-btn.run-btn {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+.thonny-tool-btn.run-btn:hover {
+  background: #bbf7d0;
+}
+.thonny-tool-sep {
+  width: 1px;
+  height: 20px;
+  background: #cbd5e1;
+  margin: 0 4px;
+}
+
+/* Onglets de fichier */
+.thonny-tabs {
+  background: #e2e8f0;
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 10px 0;
+  border-bottom: 1px solid #cbd5e1;
+}
+.thonny-tab {
+  background: #ffffff;
+  padding: 6px 14px;
+  border-radius: 6px 6px 0 0;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.thonny-tab .close-tab {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+/* Zone d'édition Thonny */
+.thonny-editor {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  min-height: 220px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.thonny-gutter {
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  color: #94a3b8;
+  text-align: right;
+  padding: 10px 8px;
+  user-select: none;
+  font-size: 0.8rem;
+}
+.thonny-code-area {
+  padding: 10px 14px;
+  white-space: pre;
+  color: #0f172a;
+  outline: none;
+}
+.thonny-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #2563eb;
+  vertical-align: text-bottom;
+  animation: clignote 0.9s infinite;
+}
+@keyframes clignote {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Shell / Console Thonny */
+.thonny-shell-header {
+  background: #f1f5f9;
+  border-top: 2px solid #cbd5e1;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+}
+.thonny-shell-body {
+  background: #ffffff;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #1e293b;
+  min-height: 140px;
+  max-height: 180px;
+  overflow-y: auto;
+  border-top: 1px solid #f1f5f9;
+}
+.thonny-shell-prompt {
+  color: #2563eb;
+  font-weight: 700;
+}
+.thonny-shell-run {
+  color: #8b5cf6;
+  font-weight: 600;
+}
+.thonny-shell-out {
+  color: #0f172a;
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+
+/* Boîte de dialogue Thonny (Enregistrer sous) */
+.thonny-dialog-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(2px);
+}
+.thonny-dialog {
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 440px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: popIn 0.2s ease-out;
+}
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.thonny-dialog-header {
+  background: #e2e8f0;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #1e293b;
+}
+.thonny-dialog-body {
+  padding: 16px;
+  font-size: 0.88rem;
+}
+.thonny-dialog-path {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  margin: 6px 0 14px;
+  color: #334155;
+}
+.thonny-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.thonny-dialog-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+.thonny-dialog-btn.primary {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+  font-weight: 700;
+}
+
+/* Barre de contrôles du lecteur */
+.thonny-player-controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+}
+.player-btn-group {
+  display: flex;
+  gap: 8px;
+}
+.player-btn {
+  background: #ffffff;
+  border: 1.5px solid var(--bd);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.player-btn:hover {
+  background: var(--soft);
+  border-color: var(--main);
+}
+.player-btn.primary {
+  background: var(--gold);
+  border-color: var(--goldd);
+  color: var(--navy);
+}
+.player-btn.primary:hover {
+  background: var(--goldd);
+}
+
+/* Défis */
+.defis-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.defi-card {
+  background: #ffffff;
+  border: 1.5px solid var(--bd);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.defi-card:hover {
+  border-color: var(--main);
+  box-shadow: var(--sh);
+  transform: translateY(-2px);
+}
+.defi-card.reussi {
+  border-color: #34d399;
+  background: #f0fdf4;
+}
+.defi-card.reussi::after {
+  content: "✓ Réussi";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.defi-card h4 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 1rem;
+}
+.defi-card p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--mut);
+}
+.defi-consigne {
+  background: var(--soft);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--navy);
+  margin-bottom: 10px;
+}

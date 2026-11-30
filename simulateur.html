@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur pandas – Analyse de données avec pandas – 4ème Éco</title>
-<meta name="description" content="Cours d'analyse de données avec Python (pandas, matplotlib), 4ème Économie et Gestion, 2026/2027, proposé par Elabed Elmouldi.">
+<title>Simulateur pandas & Atelier Thonny – Analyse de données avec pandas – 4ème Éco</title>
+<meta name="description" content="Simulateur interactif pour toutes les instructions pandas et animation complète de l'environnement Thonny Python pour les élèves de 4ème Économie et Gestion.">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/simulateur.css">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -16,38 +17,300 @@
       <a href="a-propos.html">À propos</a>
 <button id="btn-prof" type="button" aria-pressed="false" title="Afficher les barèmes et remarques pour l'enseignant">Mode professeur</button></nav>
 </div></header>
+
 <div class="conteneur" id="contenu">
-
 <main class="large">
-<h1>Simulateur pandas</h1>
-<p class="sous-titre">Tester des opérations sur un DataFrame, sans rien installer</p>
+<h1>Simulateur pandas & Atelier Thonny</h1>
+<p class="sous-titre">Expérimentez toutes les instructions pandas du cours et simulez la création de scripts dans Thonny IDE (4ème Économie & Gestion)</p>
 
-<div class="boite attention"><strong>Ce que fait le simulateur</strong>
-<p>Il imite quelques opérations de pandas avec un petit programme JavaScript, sans connexion Internet. Il génère le code pandas équivalent, mais il <b>n'exécute pas</b> pandas.
-Pour exécuter vraiment le code, utiliser Python sur l'ordinateur.</p></div>
-<div class="sim">
-<section class="panneau" aria-labelledby="t-param"><h2 id="t-param">1. Choisir et lancer</h2>
-<label class="champ"><span>Jeu de données</span><select id="jeu"></select></label>
-<label class="champ"><span>Opération</span><select id="operation"></select></label>
-<div id="params"></div>
-<div class="rangee"><button class="btn" type="button" id="lancer">Exécuter</button>
-<button class="btn sec" type="button" id="garder" disabled>Garder le résultat</button>
-<button class="btn sec" type="button" id="reinit">Recommencer</button></div>
-<div id="message" class="msg" role="alert" style="display:none"></div>
-<h2 style="margin-top:1rem">Opérations gardées</h2><div class="historique" id="historique">(aucune opération gardée)</div></section>
-<section class="panneau" aria-labelledby="t-res"><h2 id="t-res">2. Code et résultat</h2>
-<pre class="sans-sortie"><code id="code"></code></pre>
-<p id="dims" class="fil"></p>
-<div class="tableau-res" id="resultat" tabindex="0" aria-label="Résultat"></div>
-<canvas id="graphique" width="560" height="260" style="display:none;margin-top:.8rem" role="img" aria-label="Graphique des valeurs du résultat"></canvas></section></div>
-<section class="panneau" style="margin-top:1rem"><h2>3. Mode guidé : défis</h2>
-<p>Choisir un défi. Le jeu de données se charge. Trouver l'opération et les paramètres, puis cliquer sur Exécuter.</p>
-<ul id="defis" style="list-style:none;padding:0"></ul><div id="defi-etat" role="status"></div></section>
-<script src="data/datasets.js"></script><script src="js/minipandas.js"></script><script src="js/simulateur.js"></script>
+<!-- Boîte explicative -->
+<div class="boite definition">
+  <strong>Deux outils pour vous entraîner</strong>
+  <p>Ce module regroupe :
+  1. <b>Le simulateur interactif pandas</b> pour tester instantanément toutes les opérations des 6 chapitres (DataFrames, sélection, filtres, nettoyage, groupby et graphiques).<br>
+  2. <b>L'Atelier interactif Thonny IDE</b> qui reproduit fidèlement les 5 étapes indispensables au bac pratique : créer un fichier <code>.py</code>, écrire le code, enregistrer dans <code>C:/4EC/</code>, exécuter avec <kbd>F5</kbd> et analyser la sortie dans le Shell.</p>
+</div>
+
+<!-- Barre d'onglets principaux -->
+<div class="onglets-sim">
+  <button type="button" class="onglet-btn actif" data-vue="sim">
+    <span>📊 Simulateur interactif pandas</span>
+    <span class="onglet-badge">Tous chapitres</span>
+  </button>
+  <button type="button" class="onglet-btn" data-vue="thonny">
+    <span>💻 Atelier Thonny IDE</span>
+    <span class="onglet-badge">Animation pas à pas</span>
+  </button>
+  <button type="button" class="onglet-btn" data-vue="defis">
+    <span>🎯 Défis &amp; Exercices</span>
+    <span class="onglet-badge">9 défis</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     VUE 1 : SIMULATEUR INTERACTIF PANDAS
+     ======================================================== -->
+<section id="vue-simulateur">
+  <!-- Bannière de défi actif si sélectionné -->
+  <div id="sim-defi-banner" class="boite attention" style="display:none;margin-bottom:20px;"></div>
+
+  <div class="sim-grid">
+    <!-- Panneau gauche : Réglages et opérations -->
+    <div class="panneau-sim">
+      <h2>1. Paramètres de l'opération</h2>
+
+      <div class="champ-groupe">
+        <label for="sim-dataset">Jeu de données :</label>
+        <select id="sim-dataset" class="champ-select"></select>
+        <div id="dataset-desc" class="dataset-info-badge"></div>
+      </div>
+
+      <div class="champ-groupe">
+        <label for="sim-chapitre">Filtrer par chapitre du cours :</label>
+        <select id="sim-chapitre" class="champ-select">
+          <option value="tous">Tous les chapitres</option>
+          <option value="c1_2">Chapitres 1 &amp; 2 : Découverte &amp; Structure</option>
+          <option value="c3">Chapitre 3 : Sélection &amp; Indexation</option>
+          <option value="c4">Chapitre 4 : Nettoyage &amp; Modification</option>
+          <option value="c5">Chapitre 5 : Statistiques, Filtres &amp; Groupby</option>
+          <option value="c6">Chapitre 6 : Graphiques Matplotlib</option>
+        </select>
+      </div>
+
+      <div class="champ-groupe">
+        <label for="sim-operation">Instruction pandas à exécuter :</label>
+        <select id="sim-operation" class="champ-select"></select>
+      </div>
+
+      <!-- Paramètres dynamiques -->
+      <div id="sim-params"></div>
+
+      <!-- Boutons d'actions -->
+      <div class="actions-sim">
+        <button type="button" id="sim-btn-exec" class="btn btn-action">Exécuter</button>
+        <button type="button" id="sim-btn-garder" class="btn btn-action sec" title="Conserver ce résultat pour appliquer une autre opération par-dessus">Garder le résultat</button>
+        <button type="button" id="sim-btn-reinit" class="btn btn-action sec" title="Revenir au jeu de données d'origine">Réinitialiser</button>
+      </div>
+
+      <!-- Passerelle Thonny -->
+      <button type="button" id="btn-transfert-thonny" class="btn btn-thonny-bridge">
+        🚀 Voir et exécuter ce code dans Thonny
+      </button>
+
+      <!-- Historique des opérations conservées -->
+      <div class="historique-box">
+        <strong>Opérations cumulées :</strong>
+        <div id="sim-historique"><em>(Jeu initial sans filtre cumulé)</em></div>
+      </div>
+    </div>
+
+    <!-- Panneau droit : Code et Résultats -->
+    <div class="panneau-sim">
+      <h2>2. Code Python &amp; Résultat obtenu</h2>
+
+      <!-- Code équivalent -->
+      <div class="code-barre-haut">
+        <span>Code Python (pandas) :</span>
+        <button type="button" id="sim-btn-copier" class="btn-copier">Copier le code</button>
+      </div>
+      <pre class="code-python"><code id="sim-code">import pandas
+
+ventes = pandas.read_csv("data/ventes.csv", sep=";")
+print(ventes.head(3))</code></pre>
+
+      <!-- Dimensions et statut -->
+      <div class="resultat-meta">
+        <strong>Résultat du DataFrame :</strong>
+        <div id="sim-dims"></div>
+      </div>
+
+      <!-- Tableau HTML des résultats -->
+      <div id="sim-resultat"></div>
+
+      <!-- Canevas pour graphique Matplotlib (Chapitre 6) -->
+      <div id="sim-canvas-cont" class="canevas-conteneur" style="display:none;">
+        <div class="canevas-titre">Aperçu du graphique Matplotlib (plt.show()) :</div>
+        <canvas id="sim-canvas" width="620" height="300"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     VUE 2 : ATELIER INTERACTIF THONNY IDE
+     ======================================================== -->
+<section id="vue-thonny" style="display:none;">
+  <div class="thonny-studio">
+    <!-- Barre de choix du scénario -->
+    <div class="thonny-scenario-bar">
+      <div class="thonny-scenario-select">
+        <label for="thonny-scenario">Choisir un exemple de script :</label>
+        <select id="thonny-scenario">
+          <option value="chap1">Chapitres 1 &amp; 2 : Premier script pandas (head &amp; shape)</option>
+          <option value="chap3">Chapitre 3 : Sélection et filtrage (&gt; 300 DT)</option>
+          <option value="chap4">Chapitre 4 : Nettoyage et colonne calculée</option>
+          <option value="chap5">Chapitre 5 : Groupby et statistiques par région</option>
+          <option value="chap6">Chapitre 6 : Graphique avec matplotlib</option>
+        </select>
+      </div>
+      <div id="thonny-scenario-desc" style="font-size:0.88rem;color:var(--mut);"></div>
+    </div>
+
+    <!-- Étapes de l'animation -->
+    <div class="thonny-etapes">
+      <div class="etape-pill active" data-etape="1">
+        <span class="etape-num">Étape 1</span>
+        <span class="etape-titre">📄 Nouveau fichier</span>
+      </div>
+      <div class="etape-pill" data-etape="2">
+        <span class="etape-num">Étape 2</span>
+        <span class="etape-titre">✍️ Saisie du code</span>
+      </div>
+      <div class="etape-pill" data-etape="3">
+        <span class="etape-num">Étape 3</span>
+        <span class="etape-titre">💾 Enregistrer (.py)</span>
+      </div>
+      <div class="etape-pill" data-etape="4">
+        <span class="etape-num">Étape 4</span>
+        <span class="etape-titre">▶️ Exécuter (F5)</span>
+      </div>
+      <div class="etape-pill" data-etape="5">
+        <span class="etape-num">Étape 5</span>
+        <span class="etape-titre">💻 Sortie Shell</span>
+      </div>
+    </div>
+
+    <!-- Fenêtre Thonny Mockup -->
+    <div class="thonny-window" style="position:relative;">
+      <!-- Barre de titre -->
+      <div class="thonny-titlebar">
+        <div class="thonny-title-left">
+          <span class="thonny-logo-icon">Th</span>
+          <span id="th-win-title">Thonny - &lt;sans titre&gt;</span>
+        </div>
+        <div class="thonny-window-controls">
+          <span class="thonny-win-btn min"></span>
+          <span class="thonny-win-btn max"></span>
+          <span class="thonny-win-btn close"></span>
+        </div>
+      </div>
+
+      <!-- Barre de menus -->
+      <div class="thonny-menubar">
+        <span>Fichier</span>
+        <span>Édition</span>
+        <span>Affichage</span>
+        <span>Exécuter</span>
+        <span>Outils</span>
+        <span>Aide</span>
+      </div>
+
+      <!-- Barre d'outils -->
+      <div class="thonny-toolbar">
+        <button type="button" id="th-tool-new" class="thonny-tool-btn" title="Nouveau fichier (Ctrl+N)">📄 Nouveau</button>
+        <button type="button" class="thonny-tool-btn" title="Ouvrir un script existant">📂 Ouvrir...</button>
+        <button type="button" id="th-tool-save" class="thonny-tool-btn" title="Enregistrer le fichier actuel (Ctrl+S)">💾 Enregistrer</button>
+        <span class="thonny-tool-sep"></span>
+        <button type="button" id="th-tool-run" class="thonny-tool-btn run-btn" title="Exécuter le script actuel (F5)">▶ Exécuter le script actuel</button>
+        <button type="button" class="thonny-tool-btn" title="Déboguer pas à pas">🐛 Déboguer</button>
+        <button type="button" class="thonny-tool-btn" title="Arrêter l'exécution">⏹ Arrêter</button>
+      </div>
+
+      <!-- Onglets des fichiers ouverts -->
+      <div class="thonny-tabs">
+        <div class="thonny-tab" id="th-tab-name">📄 &lt;sans titre&gt; <span class="close-tab">×</span></div>
+      </div>
+
+      <!-- Zone d'édition du code -->
+      <div class="thonny-editor">
+        <div class="thonny-gutter" id="th-gutter">1</div>
+        <div class="thonny-code-area" id="th-code-area"></div>
+      </div>
+
+      <!-- Boîte de dialogue simulée "Enregistrer sous" -->
+      <div id="th-dialog" class="thonny-dialog-overlay" style="display:none;">
+        <div class="thonny-dialog">
+          <div class="thonny-dialog-header">Enregistrer sous...</div>
+          <div class="thonny-dialog-body">
+            <label>Dossier de travail :</label>
+            <div class="thonny-dialog-path">C:\4EC\</div>
+            <label>Nom du fichier :</label>
+            <div style="margin-top:4px;">
+              <input type="text" id="th-dialog-input-name" class="champ-input" value="exercice_pandas.py" style="font-family:var(--font-mono);">
+            </div>
+            <p style="font-size:0.8rem;color:var(--mut);margin-top:6px;">⚠️ N'oubliez pas l'extension <code>.py</code> à la fin du nom de votre fichier !</p>
+            <div class="thonny-dialog-actions">
+              <button type="button" id="th-dialog-cancel-btn" class="thonny-dialog-btn">Annuler</button>
+              <button type="button" id="th-dialog-save-btn" class="thonny-dialog-btn primary">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Console Shell Thonny -->
+      <div class="thonny-shell-header">
+        <span>Shell (Console Python interactive)</span>
+        <span style="font-weight:normal;font-size:0.75rem;">Python 3.12 (Tunisie)</span>
+      </div>
+      <div class="thonny-shell-body" id="th-shell-body">
+        Python 3.12.0 (Tunisie - 4ème Économie &amp; Gestion)<br>
+        &gt;&gt;&gt; <span class="thonny-cursor"></span>
+      </div>
+    </div>
+
+    <!-- Barre de contrôle de l'animation Thonny -->
+    <div class="thonny-player-controls">
+      <div class="player-btn-group">
+        <button type="button" id="thonny-btn-prev" class="player-btn">⏮ Étape précédente</button>
+        <button type="button" id="thonny-btn-play" class="player-btn primary">▶ Lecture auto</button>
+        <button type="button" id="thonny-btn-next" class="player-btn">⏭ Étape suivante</button>
+        <button type="button" id="thonny-btn-reset" class="player-btn">🔄 Recommencer</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.88rem;">
+        <label for="thonny-speed">Vitesse :</label>
+        <select id="thonny-speed" class="champ-select" style="width:130px;padding:6px;">
+          <option value="1200">Normal (1x)</option>
+          <option value="600">Rapide (2x)</option>
+          <option value="2000">Lente</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Conseil pédagogique pour le bac -->
+    <div class="boite retenir" style="margin-top:20px;">
+      <strong>Règles d'or dans Thonny pour le Bac Pratique</strong>
+      <ul>
+        <li><b>Toujours enregistrer dans le dossier assigné</b> : créez votre fichier dans votre dossier d'examen (ex. <code>C:\4EC_votreNom\</code>) dès le départ.</li>
+        <li><b>Raccourci magique <kbd>F5</kbd></b> : permet d'enregistrer et d'exécuter directement votre script en un seul clic.</li>
+        <li><b>Le fichier de données au bon endroit</b> : placez toujours le fichier <code>ventes.csv</code> dans le même dossier que votre script <code>.py</code> ou dans un sous-dossier <code>data/</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     VUE 3 : DÉFIS & EXERCICES GUIDÉS
+     ======================================================== -->
+<section id="vue-defis" style="display:none;">
+  <div class="boite objectifs">
+    <strong>9 Défis progressifs pour tester vos compétences</strong>
+    <p>Cliquez sur un défi pour charger automatiquement le bon jeu de données. Choisissez l'opération correspondante dans le simulateur et cliquez sur <b>Exécuter</b> : le système validera automatiquement votre réussite !</p>
+  </div>
+
+  <div class="defis-liste" id="defis-liste"></div>
+</section>
+
 </main>
 </div>
+
 <footer class="pied">Cours proposé par Elabed Elmouldi – 2026/2027 – 4ème Économie et Gestion<br>
-Jeux de données fictifs créés pour l'enseignement.</footer>
+Jeux de données pédagogiques créés pour l'enseignement.</footer>
+
+<script src="data/datasets.js"></script>
+<script src="js/minipandas.js"></script>
+<script src="js/thonny-anim.js"></script>
+<script src="js/simulateur.js"></script>
 <script src="js/app.js"></script>
 <script src="js/quiz.js"></script>
 
